@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #141013;
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  canvas {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    display: block;
+  }
+}
+
+.font-display {
+  font-family: "Cinzel", Georgia, "Times New Roman", serif;
+}
+
+.font-mono-rpg {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@keyframes rpgModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.rpg-panel {
+  background: linear-gradient(180deg, rgba(52, 36, 26, 0.94) 0%, rgba(28, 19, 15, 0.96) 100%);
+  border: 2px solid #b5804a;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 226, 178, 0.24),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(12, 8, 6, 0.85),
+    0 10px 26px rgba(0, 0, 0, 0.58);
+}
+
+.rpg-window {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(217, 154, 78, 0.14), transparent 55%),
+    linear-gradient(180deg, rgba(48, 33, 24, 0.98) 0%, rgba(24, 16, 13, 0.99) 100%);
+  border: 2px solid #cfa063;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 224, 166, 0.22),
+    inset 0 1px 12px rgba(255, 196, 112, 0.08),
+    0 0 0 2px rgba(14, 9, 7, 0.92),
+    0 24px 60px rgba(0, 0, 0, 0.78);
+  animation: rpgModalIn 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rpg-slot {
+  background: linear-gradient(180deg, rgba(24, 17, 14, 0.92) 0%, rgba(16, 11, 9, 0.96) 100%);
+  border: 1.5px solid #6b472b;
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.58),
+    0 1px 0 rgba(255, 220, 170, 0.07);
+}
+
+.rpg-slot:hover {
+  border-color: #a67445;
+}
+
+.rpg-slot-active {
+  border-color: #f6c25b;
+  box-shadow:
+    0 0 0 1px rgba(246, 194, 91, 0.55),
+    0 0 14px rgba(246, 194, 91, 0.28),
+    inset 0 0 10px rgba(246, 194, 91, 0.2);
+}
+
+.rpg-btn-primary {
+  background: linear-gradient(180deg, #df9133 0%, #b5651d 100%);
+  border: 1.5px solid #f7ca6d;
+  color: #fff7e6;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 200, 0.4),
+    0 3px 0 #5f310c,
+    0 6px 14px rgba(0, 0, 0, 0.45);
+  transition: transform 90ms ease, filter 120ms ease, box-shadow 90ms ease;
+}
+
+.rpg-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.rpg-btn-primary:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 200, 0.3),
+    0 2px 0 #5f310c,
+    0 3px 8px rgba(0, 0, 0, 0.4);
+}
+
+.rpg-btn-emerald {
+  background: linear-gradient(180deg, #279963 0%, #166c44 100%);
+  border: 1.5px solid #60d69b;
+  color: #effdf5;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  box-shadow:
+    inset 0 1px 0 rgba(209, 250, 229, 0.32),
+    0 3px 0 #0a3c24,
+    0 6px 14px rgba(0, 0, 0, 0.4);
+  transition: transform 90ms ease, filter 120ms ease;
+}
+
+.rpg-btn-emerald:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.rpg-btn-emerald:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.rpg-btn-crimson {
+  background: linear-gradient(180deg, #b83b3b 0%, #7d2020 100%);
+  border: 1.5px solid #f08080;
+  color: #fff1f2;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 210, 210, 0.25),
+    0 2px 0 #4a1010;
+  transition: transform 90ms ease, filter 120ms ease;
+}
+
+.rpg-btn-crimson:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.rpg-btn-subtle {
+  background: linear-gradient(180deg, rgba(56, 40, 30, 0.9) 0%, rgba(33, 23, 18, 0.94) 100%);
+  border: 1.5px solid #7d5434;
+  color: #f5ecd7;
+  box-shadow: inset 0 1px 0 rgba(255, 224, 178, 0.14);
+  transition: border-color 120ms ease, background 120ms ease;
+}
+
+.rpg-btn-subtle:hover:not(:disabled) {
+  border-color: #d69c5a;
+}
+
+.rpg-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.35rem;
+  height: 1.35rem;
+  padding: 0 0.35rem;
+  border-radius: 0.35rem;
+  background: linear-gradient(180deg, #4b3526 0%, #2a1d15 100%);
+  border: 1px solid #c9945a;
+  box-shadow: inset 0 1px 0 rgba(255, 230, 180, 0.25), 0 2px 0 #160e0a;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: #ffe3a3;
+  line-height: 1;
+}
+
+.rpg-vignette {
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0) 64%,
+    rgba(10, 7, 5, 0.38) 100%
+  );
+}
+
+.rpg-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.rpg-scroll::-webkit-scrollbar-track {
+  background: rgba(14, 10, 8, 0.65);
+  border-radius: 9999px;
+}
+
+.rpg-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #a67445 0%, #754d2b 100%);
+  border-radius: 9999px;
+}
+
+.pixel-sprite {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}

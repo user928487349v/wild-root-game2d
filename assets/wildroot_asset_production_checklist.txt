@@ -1,0 +1,366 @@
+================================================================================
+WILDROOT — ASSET PRODUCTION CHECKLIST
+================================================================================
+Versi               : 1.0
+Status Art Direction: LOCKED
+Art Direction       : B — DETAILED PIXEL
+Genre               : 2D Top-Down Open-World Fantasy RPG
+Target Engine       : Phaser (Vite + TypeScript)
+Format Utama        : PNG
+
+
+================================================================================
+1. PANDUAN VISUAL FINAL (WAJIB KONSISTEN)
+================================================================================
+
+STYLE UTAMA
+  - Detailed Pixel Art.
+  - Top-down 2D dengan sudut pandang konsisten.
+  - Detail tekstur dan shading lebih kaya daripada classic pixel art.
+  - Outline gelap dan tegas, tetapi tidak terlalu tebal.
+  - Bentuk objek mudah dikenali pada ukuran game sebenarnya.
+  - Hindari blur, anti-aliasing lembut, vector look, dan tekstur realistis.
+  - Semua asset harus terlihat berasal dari satu dunia yang sama.
+
+PALET WARNA
+  - Environment : Hijau hutan, cokelat tanah/kayu, abu-abu batu.
+  - Highlight   : Warna hangat dan cerah secukupnya.
+  - Player      : Warna yang cukup kontras dari rumput.
+  - Monster     : Warna mudah dibedakan berdasarkan jenis dan tier.
+  - UI Icon     : Warna rarity boleh berbeda, tetapi bentuk dan outline tetap konsisten.
+
+UKURAN DASAR
+  - Tile terrain : 32 x 32 px.
+  - Character    : Target dasar 32 x 48 px, boleh disesuaikan jika desain membutuhkan.
+  - Small props  : Sekitar 16–32 px.
+  - Medium props : Sekitar 32–64 px.
+  - Large tree   : Sekitar 64 x 96 px atau lebih sesuai siluet.
+  - Building     : Ukuran modular, umumnya 96–160 px atau lebih.
+  * Catatan      : Ukuran di atas adalah pedoman awal. Ukuran final harus diuji di dalam game.
+
+FILE & TEKNIS
+  - Format: PNG.
+  - Sprite individual: Background transparan.
+  - Tileset: Grid konsisten, tanpa jarak antar-tile kecuali diminta.
+  - Sprite sheet animasi: Frame berurutan, ukuran frame seragam.
+  - Jangan gabungkan label, watermark, mockup, atau background preview ke asset produksi.
+  - Simpan file preview terpisah dari file asset final.
+  - Nama file lowercase, gunakan underscore, dan deskriptif.
+  - Jangan mengubah ukuran sprite dengan scaling non-integer tanpa pengujian.
+
+PENTING UNTUK GAMEPLAY
+  - Visual sprite dan collision/hitbox adalah hal berbeda.
+  - Sisakan ruang transparan yang wajar di sekitar sprite.
+  - Pohon besar dan bangunan perlu titik pijak/foot point yang jelas.
+  - Untuk objek yang menutupi player, gunakan origin/depth sorting yang sesuai.
+  - Jangan membuat satu gambar katalog sebagai pengganti file sprite individual atau sprite sheet produksi.
+
+
+================================================================================
+2. URUTAN PRODUKSI ASSET
+================================================================================
+
+Cara membaca checklist:
+  [ ] Belum dibuat
+  [x] Selesai dan sudah diperiksa
+  [~] Sedang dikerjakan
+  [!] Perlu revisi
+
+--------------------------------------------------------------------------------
+PHASE 00 — PERSIAPAN & STANDAR
+--------------------------------------------------------------------------------
+  [ ] 00.01 Kunci panduan visual Detailed Pixel
+  [ ] 00.02 Tetapkan palet warna utama Wildroot
+  [ ] 00.03 Tetapkan skala pixel dan ukuran tile final melalui tes game
+  [ ] 00.04 Tetapkan aturan outline, highlight, dan shading
+  [ ] 00.05 Tetapkan konvensi nama file dan folder
+  [ ] 00.06 Buat template sprite sheet dan template tileset
+  [ ] 00.07 Buat satu scene/test map untuk pemeriksaan asset
+
+--------------------------------------------------------------------------------
+PHASE 01 — ENVIRONMENT: TERRAIN & GROUND
+* Prioritas pertama karena seluruh map bergantung pada terrain.
+--------------------------------------------------------------------------------
+  [ ] 01.01 Grass tile dasar
+  [ ] 01.02 Grass variasi/detail (rumput kecil, bunga kecil, bercak)
+  [ ] 01.03 Dirt tile dasar
+  [ ] 01.04 Dirt path lurus horizontal dan vertikal
+  [ ] 01.05 Path sudut dan belokan
+  [ ] 01.06 Path T-junction dan persimpangan
+  [ ] 01.07 Transisi grass-to-dirt
+  [ ] 01.08 Transisi grass-to-sand
+  [ ] 01.09 Sand tile dan variasinya
+  [ ] 01.10 Water tile dasar
+  [ ] 01.11 Water edge dan sudut pantai/sungai
+  [ ] 01.12 Animated water (jika dibutuhkan)
+  [ ] 01.13 Terrain autotile test di Phaser
+
+--------------------------------------------------------------------------------
+PHASE 02 — ENVIRONMENT: NATURE & DECORATION
+--------------------------------------------------------------------------------
+  [ ] 02.01 Oak tree — variasi A
+  [ ] 02.02 Oak tree — variasi B
+  [ ] 02.03 Pine tree — variasi A
+  [ ] 02.04 Pine tree — variasi B
+  [ ] 02.05 Birch tree
+  [ ] 02.06 Bushes/semak — beberapa bentuk
+  [ ] 02.07 Tall grass/rumput liar
+  [ ] 02.08 Flowers — beberapa warna
+  [ ] 02.09 Mushrooms — beberapa bentuk
+  [ ] 02.10 Tree stump/tunggul
+  [ ] 02.11 Fallen log/kayu tumbang
+  [ ] 02.12 Small rocks
+  [ ] 02.13 Large rocks/boulder
+  [ ] 02.14 Pebbles dan dekorasi tanah
+  [ ] 02.15 Variasi dekorasi agar map tidak repetitif
+
+--------------------------------------------------------------------------------
+PHASE 03 — PLAYER: BASE CHARACTER
+--------------------------------------------------------------------------------
+  [ ] 03.01 Desain final karakter utama
+  [ ] 03.02 Idle menghadap bawah
+  [ ] 03.03 Idle menghadap atas
+  [ ] 03.04 Idle menghadap kiri
+  [ ] 03.05 Idle menghadap kanan
+  [ ] 03.06 Walk menghadap bawah
+  [ ] 03.07 Walk menghadap atas
+  [ ] 03.08 Walk menghadap kiri
+  [ ] 03.09 Walk menghadap kanan
+  [ ] 03.10 Hit/damage reaction
+  [ ] 03.11 Death animation
+  [ ] 03.12 Uji arah, pivot, dan kecepatan animasi di Phaser
+
+--------------------------------------------------------------------------------
+PHASE 04 — PLAYER: COMBAT & EQUIPMENT
+--------------------------------------------------------------------------------
+  [ ] 04.01 Unarmed/attack dasar
+  [ ] 04.02 Sword attack animation
+  [ ] 04.03 Axe attack animation
+  [ ] 04.04 Bow attack animation (jika sistem bow dipakai)
+  [ ] 04.05 Staff/magic cast animation (jika sistem magic dipakai)
+  [ ] 04.06 Wooden sword
+  [ ] 04.07 Iron sword
+  [ ] 04.08 Steel/advanced sword
+  [ ] 04.09 Axe tiers
+  [ ] 04.10 Bow dan projectile
+  [ ] 04.11 Staff dan magic projectile
+  [ ] 04.12 Shield
+  [ ] 04.13 Armor, helmet, boots, accessories
+  [ ] 04.14 Equipment icon inventory
+  [ ] 04.15 Uji posisi senjata di tangan karakter
+
+--------------------------------------------------------------------------------
+PHASE 05 — MONSTERS & ENEMIES
+--------------------------------------------------------------------------------
+  [ ] 05.01 Green Slime — idle
+  [ ] 05.02 Green Slime — move
+  [ ] 05.03 Green Slime — attack
+  [ ] 05.04 Green Slime — hit
+  [ ] 05.05 Green Slime — death
+  [ ] 05.06 Red Slime — seluruh animasi dasar
+  [ ] 05.07 Blue Slime — seluruh animasi dasar
+  [ ] 05.08 Mushroom Monster
+  [ ] 05.09 Forest Goblin
+  [ ] 05.10 Wild Wolf
+  [ ] 05.11 Stone Golem
+  [ ] 05.12 Forest Guardian/Boss
+  [ ] 05.13 Uji ukuran, hitbox, dan keterbacaan monster
+
+--------------------------------------------------------------------------------
+PHASE 06 — COMBAT VISUAL EFFECTS
+--------------------------------------------------------------------------------
+  [ ] 06.01 Sword slash
+  [ ] 06.02 Hit spark/impact
+  [ ] 06.03 Critical hit effect
+  [ ] 06.04 Damage number visual (jika memakai asset khusus)
+  [ ] 06.05 Projectile effect
+  [ ] 06.06 Fire effect
+  [ ] 06.07 Ice effect
+  [ ] 06.08 Poison/nature effect
+  [ ] 06.09 Healing effect
+  [ ] 06.10 Level-up effect
+  [ ] 06.11 Monster death/drop effect
+
+--------------------------------------------------------------------------------
+PHASE 07 — FARMING & GATHERING
+--------------------------------------------------------------------------------
+  [ ] 07.01 Red Herb plant
+  [ ] 07.02 Blue Herb plant
+  [ ] 07.03 Wheat growth stages
+  [ ] 07.04 Carrot growth stages
+  [ ] 07.05 Cabbage growth stages
+  [ ] 07.06 Seed sprites/icons
+  [ ] 07.07 Harvested crop sprites
+  [ ] 07.08 Tree chopping visual/state
+  [ ] 07.09 Mining rock visual/state
+  [ ] 07.10 Farming tools: hoe, watering can, sickle
+  [ ] 07.11 Harvest/gather interaction effect
+
+--------------------------------------------------------------------------------
+PHASE 08 — ITEMS, LOOT & CRAFTING
+--------------------------------------------------------------------------------
+  [ ] 08.01 Health Potion
+  [ ] 08.02 Stamina Potion
+  [ ] 08.03 Buff Potion
+  [ ] 08.04 Red Herb Seed
+  [ ] 08.05 Blue Herb Seed
+  [ ] 08.06 Slime Gel
+  [ ] 08.07 Monster Fang
+  [ ] 08.08 Wood
+  [ ] 08.09 Stone
+  [ ] 08.10 Iron Ore
+  [ ] 08.11 Crystal/Gem
+  [ ] 08.12 Gold Coin
+  [ ] 08.13 Treasure Chest
+  [ ] 08.14 Crafting material icons
+  [ ] 08.15 Item rarity visual treatment
+
+--------------------------------------------------------------------------------
+PHASE 09 — BUILDINGS & VILLAGE
+--------------------------------------------------------------------------------
+  [ ] 09.01 Small wooden house
+  [ ] 09.02 Player house
+  [ ] 09.03 Blacksmith building
+  [ ] 09.04 Potion shop
+  [ ] 09.05 Storage building
+  [ ] 09.06 Farm building
+  [ ] 09.07 Campfire
+  [ ] 09.08 Well
+  [ ] 09.09 Wooden bridge
+  [ ] 09.10 Fence pieces and corners
+  [ ] 09.11 Barrels, crates, boxes
+  [ ] 09.12 Tables, chairs, beds
+  [ ] 09.13 Lamps, signs, street props
+  [ ] 09.14 Building interior props (jika interior dapat dimasuki)
+
+--------------------------------------------------------------------------------
+PHASE 10 — NPC & INTERACTION OBJECTS
+--------------------------------------------------------------------------------
+  [ ] 10.01 Villager base character
+  [ ] 10.02 Merchant NPC
+  [ ] 10.03 Blacksmith NPC
+  [ ] 10.04 Farmer NPC
+  [ ] 10.05 Quest giver NPC
+  [ ] 10.06 NPC idle/walk animation
+  [ ] 10.07 Dialogue/interaction indicator
+  [ ] 10.08 Resource interaction markers
+
+--------------------------------------------------------------------------------
+PHASE 11 — UI & ICONS
+--------------------------------------------------------------------------------
+  [ ] 11.01 Inventory item icons
+  [ ] 11.02 Equipment icons
+  [ ] 11.03 Crafting category icons
+  [ ] 11.04 Health/stamina icon
+  [ ] 11.05 Currency icon
+  [ ] 11.06 Quest marker
+  [ ] 11.07 Map marker
+  [ ] 11.08 Hotbar slot states
+  [ ] 11.09 Button and panel decorative elements
+  [ ] 11.10 Rarity borders/backgrounds
+  * Catatan: UI asset harus mengikuti bahasa visual game, tetapi keterbacaan 
+    tetap lebih penting daripada dekorasi.
+
+--------------------------------------------------------------------------------
+PHASE 12 — WORLD EXPANSION & BIOMES
+--------------------------------------------------------------------------------
+  [ ] 12.01 Whispering Meadow polish
+  [ ] 12.02 Mossy Woods
+  [ ] 12.03 Rocky Highlands
+  [ ] 12.04 Riverbank
+  [ ] 12.05 Cave entrance
+  [ ] 12.06 Cave tileset
+  [ ] 12.07 Dungeon tileset
+  [ ] 12.08 Biome-specific plants and props
+  [ ] 12.09 Biome-specific monsters
+  [ ] 12.10 Biome transition assets
+
+--------------------------------------------------------------------------------
+PHASE 13 — FINAL INTEGRATION & QA
+--------------------------------------------------------------------------------
+  [ ] 13.01 Semua PNG memakai transparansi yang benar
+  [ ] 13.02 Tidak ada garis/halo dari background
+  [ ] 13.03 Pixel grid konsisten
+  [ ] 13.04 Outline dan palet konsisten
+  [ ] 13.05 Sprite sheet frame tidak bergeser
+  [ ] 13.06 Animasi diuji pada kecepatan game
+  [ ] 13.07 Origin, foot point, dan depth sorting diuji
+  [ ] 13.08 Collision/hitbox diperiksa terpisah dari gambar
+  [ ] 13.09 Asset diuji pada resolusi game sebenarnya
+  [ ] 13.10 Asset final dipindahkan ke folder produksi
+  [ ] 13.11 File preview dan file produksi dipisahkan
+  [ ] 13.12 Backup Asset Library dibuat
+
+
+================================================================================
+3. STRUKTUR FOLDER YANG DISARANKAN
+================================================================================
+
+public/
+└── assets/
+    ├── environment/
+    │   ├── terrain/
+    │   ├── trees/
+    │   ├── rocks/
+    │   ├── plants/
+    │   ├── props/
+    │   └── buildings/
+    ├── characters/
+    │   ├── player/
+    │   ├── npc/
+    │   └── enemies/
+    │       ├── slime/
+    │       ├── goblin/
+    │       ├── wolf/
+    │       └── boss/
+    ├── weapons/
+    ├── equipment/
+    ├── farming/
+    ├── items/
+    ├── effects/
+    └── ui/
+
+* Dokumentasi checklist ini disimpan terpisah, misalnya:
+  docs/WILDROOT_ASSET_CHECKLIST.txt
+
+
+================================================================================
+4. ATURAN SELESAI / DEFINITION OF DONE
+================================================================================
+
+Sebuah asset baru boleh dicentang [x] jika:
+  1. Desain sesuai Detailed Pixel Art Wildroot.
+  2. Ukuran dan transparansi sesuai kebutuhan.
+  3. Tidak ada teks, watermark, atau elemen preview yang ikut masuk.
+  4. File memiliki nama yang jelas dan berada di folder yang benar.
+  5. Asset sudah diperiksa pada ukuran tampil di game.
+  6. Jika asset animasi, seluruh frame lengkap dan urut.
+  7. Jika asset tileset, sambungan tile sudah diuji.
+  8. Asset sudah diintegrasikan atau siap diintegrasikan ke Phaser.
+
+* Penting: Jangan centang hanya karena gambar sudah dibuat. Centang setelah file 
+  lolos pemeriksaan teknis dan visual.
+
+
+================================================================================
+5. CATATAN PRODUKSI
+================================================================================
+
+  - Kerjakan satu kelompok kecil pada satu waktu.
+  - Buat preview terlebih dahulu, pilih desain, lalu produksi file final.
+  - Untuk asset yang akan dipakai berulang, utamakan konsistensi daripada jumlah variasi.
+  - Jangan membuat asset baru dengan style berbeda tanpa memperbarui art direction.
+  - Setelah setiap phase selesai, lakukan integrasi dan screenshot test di game.
+  - Checklist ini adalah roadmap; fitur yang belum dipakai boleh ditunda, bukan dipaksakan masuk MVP.
+
+REKOMENDASI URUTAN KERJA PERTAMA:
+  1. Phase 00 — Persiapan & Standar.
+  2. Phase 01 — Terrain & Ground.
+  3. Phase 02 — Nature & Decoration.
+  4. Integrasikan Environment Pack ke map Phaser.
+  5. Lanjutkan Phase 03 — Player.
+
+
+================================================================================
+END OF DOCUMENT
+================================================================================
